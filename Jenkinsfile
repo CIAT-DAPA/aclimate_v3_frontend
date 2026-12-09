@@ -21,7 +21,7 @@ pipeline {
                     remote.user = user
                     remote.name = name
                     remote.host = host
-                    
+
                 }
             }
         }
@@ -30,9 +30,9 @@ pipeline {
                 script {
                     try {
                         sshCommand remote: remote, command: """
-                            cd /var/www/aclimate/aclimate_v3_frontend_hn/
-                            git checkout aclimate_honduras
-                            git pull origin aclimate_honduras
+                            cd /var/www/aclimate/aclimate_v3_frontend_pe/
+                            git checkout aclimate_peru
+                            git pull origin aclimate_peru
                         """
                     } catch (Exception e) {
                         echo "Git Pull Error: ${e.message}"
@@ -45,20 +45,20 @@ pipeline {
             steps {
                 script {
                     sshCommand remote: remote, command: """
-                        cd /var/www/aclimate/aclimate_v3_frontend_hn/src
+                        cd /var/www/aclimate/aclimate_v3_frontend_pe/src
                         source /home/aclimate_v3/miniforge3/etc/profile.d/conda.sh
                         conda activate /home/aclimate_v3/miniforge3/envs/aclimate_v3
                         npm install
                         npm run build
-                        cd /var/www/aclimate/aclimate_v3_frontend_hn
-                        pm2 stop aclimate_v3_hn || pm2 delete aclimate_v3_hn
+                        cd /var/www/aclimate/aclimate_v3_frontend_pe
+                        pm2 stop aclimate_v3_pe || pm2 delete aclimate_v3_pe
                         pm2 start ecosystem.config.js
                     """
                 }
             }
         }
     }
-    
+
     post {
         failure {
             script {
@@ -72,5 +72,5 @@ pipeline {
             }
         }
     }
- 
+
 }
