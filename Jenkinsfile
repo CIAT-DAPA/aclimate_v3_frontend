@@ -5,14 +5,14 @@ pipeline {
     agent any
 
     environment {
-        user = credentials('aclimate_v3_herschel_user')
-        host = credentials('aclimate_v3_herschel_host')
-        name = credentials('aclimate_v3_herschel_host')
-        ssh_key = credentials('aclimate_v3_herschel_key')
+        user = credentials('lamaar_user')
+        host = credentials('lamaar_host')
+        name = credentials('lamaar_host')
+        ssh_key = credentials('lamaar_key')
     }
 
     stages {
-        stage('Ssh to connect Herschel server') {
+        stage('Ssh to connect Lamaar server') {
             steps {
                 script {
                     // Set up remote SSH connection parameters
@@ -21,7 +21,7 @@ pipeline {
                     remote.user = user
                     remote.name = name
                     remote.host = host
-                    
+
                 }
             }
         }
@@ -30,9 +30,9 @@ pipeline {
                 script {
                     try {
                         sshCommand remote: remote, command: """
-                            cd /var/www/aclimate/aclimate_v3_frontend_hn/
-                            git checkout aclimate_honduras
-                            git pull origin aclimate_honduras
+                            cd /var/www/docs/aclimate_v3_frontend_mw
+                            git checkout aclimate_malawi
+                            git pull origin aclimate_malawi
                         """
                     } catch (Exception e) {
                         echo "Git Pull Error: ${e.message}"
@@ -45,20 +45,20 @@ pipeline {
             steps {
                 script {
                     sshCommand remote: remote, command: """
-                        cd /var/www/aclimate/aclimate_v3_frontend_hn/src
-                        source /home/aclimate_v3/miniforge3/etc/profile.d/conda.sh
-                        conda activate /home/aclimate_v3/miniforge3/envs/aclimate_v3
+                        cd /var/www/docs/aclimate_v3_frontend_mw/src
+                        source /home/lamardeployer/.miniforge3/etc/profile.d/conda.sh
+                        conda activate bulletin-frontend
                         npm install
                         npm run build
-                        cd /var/www/aclimate/aclimate_v3_frontend_hn
-                        pm2 stop aclimate_v3_hn || pm2 delete aclimate_v3_hn
+                        cd /var/www/docs/aclimate_v3_frontend_mw
+                        pm2 stop aclimate_v3_mw || pm2 delete aclimate_v3_mw
                         pm2 start ecosystem.config.js
                     """
                 }
             }
         }
     }
-    
+
     post {
         failure {
             script {
@@ -72,5 +72,5 @@ pipeline {
             }
         }
     }
- 
+
 }
