@@ -51,8 +51,8 @@ pipeline {
                         npm install
                         npm run build
                         cd /var/www/docs/aclimate_v3_frontend_mw
-                        pm2 stop aclimate_v3_mw || pm2 delete aclimate_v3_mw
-                        pm2 start ecosystem.config.js
+                        systemctl stop aclimate_malawi.service
+                        systemctl start aclimate_malawi.service
                     """
                 }
             }
