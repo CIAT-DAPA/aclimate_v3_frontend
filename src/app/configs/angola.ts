@@ -36,6 +36,7 @@ This agroclimatic platform provides specific information for corn, feijão, soyb
       },
       {
         name: "Governo de Angola",
+        url: "https://minagrif.gov.ao/ao/",
         logo: "/assets/img/partners/governo_angola.jpg",
         alt: "Governo de Angola logo",
       },
@@ -58,11 +59,12 @@ This agroclimatic platform provides specific information for corn, feijão, soyb
       {
         name: "Banco Mundial",
         url: "https://www.worldbank.org/",
-        logo: "/assets/img/partners/banco_mundial.png",
+        logo: "/assets/img/partners/banco_mundial.jpg",
         alt: "Banco Mundial logo",
       },
       {
         name: "GEPE",
+        url: "https://minagrif.gov.ao/ao/",
         logo: "/assets/img/partners/gepe.png",
         alt: "GEPE logo",
       },
