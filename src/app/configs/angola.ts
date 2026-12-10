@@ -36,7 +36,7 @@ This agroclimatic platform provides specific information for corn, feijão, soyb
       },
       {
         name: "Governo de Angola",
-        logo: "/assets/img/partners/governo_angola.png",
+        logo: "/assets/img/partners/governo_angola.jpg",
         alt: "Governo de Angola logo",
       },
       {
