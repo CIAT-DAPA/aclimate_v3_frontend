@@ -51,8 +51,8 @@ pipeline {
                         npm install
                         npm run build
                         cd /var/www/aclimate/aclimate_v3_frontend_pe
-                        pm2 stop aclimate_v3_pe || pm2 delete aclimate_v3_pe
-                        pm2 start ecosystem.config.js
+                        systemctl stop aclimate_peru.service   
+                        systemctl start aclimate_peru.service
                     """
                 }
             }
