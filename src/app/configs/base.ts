@@ -42,7 +42,8 @@ export interface BranchConfig {
     partnersTitle: string;
     partners: Array<{
       name: string;
-      url: string;
+      /** Optional. Without a URL the partner card is shown without a link */
+      url?: string;
       logo: string;
       alt: string;
       /** Renders the card larger and with a subtle highlight ring */
