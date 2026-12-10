@@ -15,7 +15,16 @@ type AclimateAppSeoConfig = {
   apiCountryId: string;
 };
 
-type CountryKey = "honduras" | "amazonia" | "nicaragua" | "el-salvador" | "guatemala" | "colombia";
+type CountryKey =
+  | "honduras"
+  | "amazonia"
+  | "nicaragua"
+  | "el-salvador"
+  | "guatemala"
+  | "colombia"
+  | "peru"
+  | "angola"
+  | "malawi";
 
 const ACLIMATE_COUNTRY_CONFIGS: Record<CountryKey, AclimateAppSeoConfig> = {
   honduras: {
@@ -72,6 +81,32 @@ const ACLIMATE_COUNTRY_CONFIGS: Record<CountryKey, AclimateAppSeoConfig> = {
     apiCountryId: "6",
   },
   
+  peru: {
+    countryName: "Peru",
+    countryLabel: "Perú",
+    siteUrl: "https://peru.aclimate.org",
+    siteName: "AClimate Perú",
+    locale: "es_PE",
+    apiCountryId: "7",
+  },
+
+  angola: {
+    countryName: "Angola",
+    countryLabel: "Angola",
+    siteUrl: "https://angola.aclimate.org",
+    siteName: "AClimate Angola",
+    locale: "pt_AO",
+    apiCountryId: "8",
+  },
+
+  malawi: {
+    countryName: "Malawi",
+    countryLabel: "Malawi",
+    siteUrl: "https://malawi.aclimate.org",
+    siteName: "AClimate Malawi",
+    locale: "en_MW",
+    apiCountryId: "11",
+  },
 };
 
 function normalizeCountryName(value: string) {
@@ -97,6 +132,12 @@ const COUNTRY_ALIASES: Record<string, CountryKey> = {
   guatemala: "guatemala",
 
   colombia: "colombia",
+
+  peru: "peru",
+
+  angola: "angola",
+
+  malawi: "malawi",
 };
 
 export function getConfiguredCountryName() {

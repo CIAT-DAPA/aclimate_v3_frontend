@@ -89,6 +89,9 @@ const countryCodeMap: Record<string, string> = {
   "4": "ni", // Nicaragua
   "5": "sv", // El Salvador
   "6": "gt", // Guatemala
+  "7": "pe", // Peru
+  "8": "ao", // Angola
+  "11": "mw", // Malawi
 };
 
 // Opciones de período para indicadores
@@ -392,6 +395,24 @@ export default function SpatialDataPage() {
       zoom: 7,
       bbox: "-92.2,13.7,-88.2,17.8",
       bboxWMS13: "13.7,-92.2,17.8,-88.2",
+    },
+    pe: {
+      center: [-9.19, -75.0],
+      zoom: 5,
+      bbox: "-81.4,-18.4,-68.6,0.0",
+      bboxWMS13: "-18.4,-81.4,0.0,-68.6",
+    },
+    ao: {
+      center: [-11.2, 17.9],
+      zoom: 6,
+      bbox: "11.5,-18.2,24.2,-4.3",
+      bboxWMS13: "-18.2,11.5,-4.3,24.2",
+    },
+    mw: {
+      center: [-13.25, 34.3],
+      zoom: 7,
+      bbox: "32.5,-17.2,36.0,-9.3",
+      bboxWMS13: "-17.2,32.5,-9.3,36.0",
     },
   };
 
