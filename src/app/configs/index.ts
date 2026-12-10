@@ -5,6 +5,9 @@ import { nicaraguaConfig } from "./nicaragua";
 import { salvadorConfig } from "./salvador";
 import { guatemalaConfig } from "./guatemala";
 import { colombiaConfig } from "./colombia";
+import { peruConfig } from "./peru";
+import { angolaConfig } from "./angola";
+import { malawiConfig } from "./malawi";
 import { COUNTRY_NAME } from "../config";
 
 // Función para obtener el nombre de la rama actual basado en COUNTRY_NAME
@@ -29,6 +32,13 @@ const getCurrentBranch = (): string => {
       return "guatemala";
     case "colombia":
       return "colombia";
+    case "peru":
+    case "perú":
+      return "peru";
+    case "angola":
+      return "angola";
+    case "malawi":
+      return "malawi";
     default:
       return "default";
   }
@@ -43,6 +53,9 @@ const branchConfigs: Record<string, BranchConfig> = {
   salvador: salvadorConfig,
   guatemala: guatemalaConfig,
   colombia: colombiaConfig,
+  peru: peruConfig,
+  angola: angolaConfig,
+  malawi: malawiConfig,
 };
 
 // Hook para obtener la configuración actual
@@ -58,5 +71,15 @@ export const getBranchConfig = (branch?: string): BranchConfig => {
 };
 
 // Exportar configuraciones específicas para uso directo
-export { hondurasConfig, amazoniaConfig, nicaraguaConfig, salvadorConfig, guatemalaConfig };
+export {
+  hondurasConfig,
+  amazoniaConfig,
+  nicaraguaConfig,
+  salvadorConfig,
+  guatemalaConfig,
+  colombiaConfig,
+  peruConfig,
+  angolaConfig,
+  malawiConfig,
+};
 export type { BranchConfig };
