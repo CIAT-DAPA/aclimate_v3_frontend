@@ -51,8 +51,8 @@ pipeline {
                         npm install
                         npm run build
                         cd /var/www/docs/aclimate_v3_frontend_ao
-                        systemctl stop aclimate_angola.service
-                        systemctl start aclimate_angola.service
+                        sudo systemctl stop aclimate_angola.service
+                        sudo systemctl start aclimate_angola.service
                     """
                 }
             }
