@@ -109,7 +109,7 @@ export default function AboutPage() {
             )}
             {config.aboutUs.projectDescription && (
               <p
-                className="mt-6"
+                className="mt-6 whitespace-pre-line"
                 style={{ color: "var(--color-text-dark)" }}
               >
                 {config.aboutUs.projectDescription}
@@ -223,10 +223,11 @@ export default function AboutPage() {
                   }`}
                 >
                   <Link
-                    href={partner.url}
-                    target="_blank"
+                    href={partner.url ?? "#"}
+                    target={partner.url ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="block"
+                    onClick={partner.url ? undefined : (e) => e.preventDefault()}
+                    className={`block ${partner.url ? "" : "cursor-default"}`}
                   >
                     <div
                       className={`bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-4 md:p-6 flex items-center justify-center group-hover:scale-105 ${
