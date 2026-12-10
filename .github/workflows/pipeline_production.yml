@@ -27,6 +27,9 @@ jobs:
           - aclimate_sat
           - aclimate_guatemala
           - aclimate_colombia
+          - aclimate_peru
+          - aclimate_angola
+          - aclimate_malawi
       fail-fast: false
     
     steps:

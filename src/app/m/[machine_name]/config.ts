@@ -47,6 +47,9 @@ export const countryCodeMap: Record<string, string> = {
   "4": "ni",  // Nicaragua
   "5": "sv",  // El Salvador
   "6": "gt",  // Guatemala
+  "7": "pe",  // Peru
+  "8": "ao",  // Angola
+  "11": "mw", // Malawi
 };
 
 // Lista de meses para selección en climatología
