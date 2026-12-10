@@ -414,6 +414,9 @@ export const spatialService = {
         ni: "nicaragua",
         sv: "salvador",
         gt: "guatemala",
+        ao: "angola",
+        pe: "peru",
+        mw: "malawi"
       };
 
       const countryName = countryNames[countryCode] || countryCode;
