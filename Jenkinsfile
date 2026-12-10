@@ -51,8 +51,8 @@ pipeline {
                         npm install
                         npm run build
                         cd /var/www/aclimate/aclimate_v3_frontend_pe
-                        systemctl stop aclimate_peru.service   
-                        systemctl start aclimate_peru.service
+                        sudo systemctl stop aclimate_peru.service   
+                        sudo systemctl start aclimate_peru.service
                     """
                 }
             }
