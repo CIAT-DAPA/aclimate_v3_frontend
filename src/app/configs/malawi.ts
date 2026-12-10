@@ -27,7 +27,7 @@ export const malawiConfig: BranchConfig = {
         alt: "USAID logo",
       },
       {
-        name: "AID-I",
+        name: "Accelerated Innovation Delivery Initiative (AID-I)",
         logo: "/assets/img/partners/aid_i.png",
         alt: "AID-I logo",
       },
