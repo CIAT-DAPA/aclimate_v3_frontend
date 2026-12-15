@@ -91,6 +91,8 @@ const countryCodeMap: Record<string, string> = {
   "6": "gt", // Guatemala
   "7": "pe", // Peru
   "8": "ao", // Angola
+  "9": "zm", // Zambia
+  "10": "tz", // Tanzania
   "11": "mw", // Malawi
 };
 
@@ -413,6 +415,18 @@ export default function SpatialDataPage() {
       zoom: 7,
       bbox: "32.5,-17.2,36.0,-9.3",
       bboxWMS13: "-17.2,32.5,-9.3,36.0",
+    },
+    zm: {
+      center: [-13.13, 27.85],
+      zoom: 6,
+      bbox: "21.9,-18.2,33.8,-8.1",
+      bboxWMS13: "-18.2,21.9,-8.1,33.8",
+    },
+    tz: {
+      center: [-6.37, 34.89],
+      zoom: 6,
+      bbox: "29.2,-11.8,40.5,-0.9",
+      bboxWMS13: "-11.8,29.2,-0.9,40.5",
     },
   };
 
