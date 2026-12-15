@@ -24,7 +24,9 @@ type CountryKey =
   | "colombia"
   | "peru"
   | "angola"
-  | "malawi";
+  | "malawi"
+  | "zambia"
+  | "tanzania";
 
 const ACLIMATE_COUNTRY_CONFIGS: Record<CountryKey, AclimateAppSeoConfig> = {
   honduras: {
@@ -107,6 +109,24 @@ const ACLIMATE_COUNTRY_CONFIGS: Record<CountryKey, AclimateAppSeoConfig> = {
     locale: "en_MW",
     apiCountryId: "11",
   },
+
+  zambia: {
+    countryName: "Zambia",
+    countryLabel: "Zambia",
+    siteUrl: "https://zambia.aclimate.org",
+    siteName: "AClimate Zambia",
+    locale: "en_ZM",
+    apiCountryId: "9",
+  },
+
+  tanzania: {
+    countryName: "Tanzania",
+    countryLabel: "Tanzania",
+    siteUrl: "https://tanzania.aclimate.org",
+    siteName: "AClimate Tanzania",
+    locale: "en_TZ",
+    apiCountryId: "10",
+  },
 };
 
 function normalizeCountryName(value: string) {
@@ -138,6 +158,10 @@ const COUNTRY_ALIASES: Record<string, CountryKey> = {
   angola: "angola",
 
   malawi: "malawi",
+
+  zambia: "zambia",
+
+  tanzania: "tanzania",
 };
 
 export function getConfiguredCountryName() {

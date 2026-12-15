@@ -49,6 +49,8 @@ export const countryCodeMap: Record<string, string> = {
   "6": "gt",  // Guatemala
   "7": "pe",  // Peru
   "8": "ao",  // Angola
+  "9": "zm",  // Zambia
+  "10": "tz", // Tanzania
   "11": "mw", // Malawi
 };
 
