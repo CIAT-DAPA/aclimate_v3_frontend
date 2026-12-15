@@ -30,6 +30,8 @@ jobs:
           - aclimate_peru
           - aclimate_angola
           - aclimate_malawi
+          - aclimate_tanzania
+          - aclimate_zambia
       fail-fast: false
     
     steps:
