@@ -30,9 +30,9 @@ pipeline {
                 script {
                     try {
                         sshCommand remote: remote, command: """
-                            cd /var/www/docs/aclimate_v3_frontend_tz
-                            git checkout aclimate_tanzania
-                            git pull origin aclimate_tanzania
+                            cd /var/www/docs/aclimate_v3_frontend_zm
+                            git checkout aclimate_zambia
+                            git pull origin aclimate_zambia
                         """
                     } catch (Exception e) {
                         echo "Git Pull Error: ${e.message}"
@@ -45,14 +45,14 @@ pipeline {
             steps {
                 script {
                     sshCommand remote: remote, command: """
-                        cd /var/www/docs/aclimate_v3_frontend_tz/src
+                        cd /var/www/docs/aclimate_v3_frontend_zm/src
                         source /home/lamardeployer/.miniforge3/etc/profile.d/conda.sh
                         conda activate bulletin-frontend
                         npm install
                         npm run build
-                        cd /var/www/docs/aclimate_v3_frontend_tz
-                        sudo systemctl stop aclimate_tanzania.service
-                        sudo systemctl start aclimate_tanzania.service
+                        cd /var/www/docs/aclimate_v3_frontend_zm
+                        sudo systemctl stop aclimate_zambia.service
+                        sudo systemctl start aclimate_zambia.service
                     """
                 }
             }
