@@ -38,7 +38,7 @@ export const zambiaConfig: BranchConfig = {
     showClimateIndicator: false,
   },
   spatial: {
-    showClimateIndicator: false,
+    showClimateIndicator: true,
     showAgroclimaticIndicator: false,
     showClimateData: true,
     showHydrologicalIndicator: false,
