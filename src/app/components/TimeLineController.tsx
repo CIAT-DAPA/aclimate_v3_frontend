@@ -51,6 +51,14 @@ interface TimelineControllerProps {
       new Date(Date.UTC(year, date.getUTCMonth(), 1)),
     );
 
+    // Mes real de la fecha (p.ej. climatologia guardada como 200001..200012): solo muestra el nombre del mes
+    if (format === "MonthName") {
+      const name = monthFormatter.format(
+        new Date(Date.UTC(2000, date.getUTCMonth(), 1)),
+      );
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
     if (format === "YYYY") return year.toString();
     if (format === "MM") return month;
     if (format === "YYYY-MM") return `${year}-${month}`;

@@ -899,6 +899,7 @@ const MapComponent = ({
               wmsLayers[0].opacity !== undefined ? wmsLayers[0].opacity : 1.0
             }
             displayFormat={displayFormat}
+            locale={displayFormat === "MonthName" ? (locale === "es" ? "es-ES" : "en-US") : undefined}
           />
         )}
 
