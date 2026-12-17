@@ -1283,6 +1283,7 @@ export default function SpatialDataPage() {
                                     showMarkers={false}
                                     showZoomControl={true}
                                     showTimeline={true}
+                                    displayFormat={timePeriod === "climatology" ? "MonthName" : "YYYY-MM-DD"}
                                     showLegend={true}
                                     showAdminLayer={true}
                                     adminLayers={adminLayers}
@@ -1758,6 +1759,7 @@ export default function SpatialDataPage() {
                                     showMarkers={false}
                                     showZoomControl={true}
                                     showTimeline={true}
+                                    displayFormat={indicatorPeriod === "annual" ? "YYYY" : "YYYY-MM-DD"}
                                     showLegend={true}
                                     showAdminLayer={true}
                                     adminLayers={adminLayers}
